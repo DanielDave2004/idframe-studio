@@ -21,6 +21,7 @@ function App() {
     <header className="site-header"><div className="header-inner">
       <a href="/" className="brand" onClick={event=>{event.preventDefault();navigate('homepage')}} aria-label="IDFrame home"><span className="brand-icon brand-logo"><img src="/idframe-literal-logo.png" alt="" width="44" height="44"/></span><span>ID<span className="brand-light">Frame</span> <span className="brand-light">Studio</span></span><span className="brand-beta">BETA</span></a>
       <nav className={`main-nav ${menuOpen?'nav-open':''}`} aria-label="Main navigation">
+        <a href="/" onClick={event=>{event.preventDefault();navigate('homepage')}}>Home</a>
         <a href="/#how-it-works" onClick={event=>{event.preventDefault();goToSection('how-it-works')}}>How it works</a><a href="/#features" onClick={event=>{event.preventDefault();goToSection('features')}}>Features</a><a href="/#faq" onClick={event=>{event.preventDefault();goToSection('faq')}}>FAQ</a>
       </nav>
       <div className="header-actions"><span className="header-caption"><span className="live-dot"/> AI portrait studio</span><button className="header-icon" onClick={()=>setDark(v=>!v)} aria-label="Toggle theme" title="Toggle theme">{dark?<Sun size={19}/>:<Moon size={19}/>}</button><button className="header-icon help-icon" onClick={()=>setHelp(true)} aria-label="About IDFrame"><CircleHelp size={19}/></button><button className="header-icon mobile-nav-toggle" onClick={()=>setMenuOpen(v=>!v)} aria-label="Toggle navigation">{menuOpen?<X size={20}/>:<Menu size={20}/>}</button></div>

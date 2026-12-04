@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { clearPhotos, loadPhoto, savePhoto } from '../lib/photoSession'
 import { useTheme } from './useTheme'
 
@@ -15,8 +15,6 @@ export function useAppSession() {
   const [help,setHelp] = useState(false)
   const [menuOpen,setMenuOpen] = useState(false)
   const [expandedFaq,setExpandedFaq] = useState<number|null>(0)
-  const [processStep,setProcessStep] = useState(0)
-  const processTouchStart = useRef<number | null>(null)
   useEffect(() => {
     // Keep direct links, refreshes, and browser back/forward in sync with React.
     // Keep the homepage at the root URL. Existing /homepage links still work.
@@ -56,5 +54,5 @@ export function useAppSession() {
   }
   const scrollToUpload=()=>goToSection('start')
   const studioActive = page === 'studiopage'
-  return { photo, page, restoring, error, setError, dark, setDark, help, setHelp, menuOpen, setMenuOpen, expandedFaq, setExpandedFaq, processStep, setProcessStep, processTouchStart, navigate, goToSection, onUpload, scrollToUpload, studioActive }
+  return { photo, page, restoring, error, setError, dark, setDark, help, setHelp, menuOpen, setMenuOpen, expandedFaq, setExpandedFaq, navigate, goToSection, onUpload, scrollToUpload, studioActive }
 }

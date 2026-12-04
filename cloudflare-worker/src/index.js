@@ -21,7 +21,7 @@ Important: PRIORITIZE the specified formal outfit and straight-on ID-photo forma
 
 const OUTFITS = {
   male: "A realistic, properly fitted plain BLACK business suit jacket over a crisp WHITE formal dress shirt, with a centered solid BLACK NECKTIE and visible knot. Show jacket lapels, shirt collar, tie and both shoulders. No casual clothing, no open collar, no missing tie.",
-  female: "Match this specific classic women's business outfit: a fitted, solid BLACK single-breasted tailored blazer with structured shoulders, narrow notched lapels, and a gently shaped waist. Underneath, a crisp opaque WHITE button-front formal blouse with a broad pointed spread collar. The two white collar points must be clearly visible, folded outward over the upper black lapels, framing a modest open V at the neck. The white blouse continues down the center of the chest between the black lapels; keep the neckline modest and the rest of the blouse buttoned. Black jacket and white blouse only. No necktie, bow, turtleneck, round-neck top, jewelry, patterns, plunging neckline, or masculine suit cut. Show both shoulders and upper chest symmetrically. Preserve the subject's facial identity and hairstyle.",
+  female: "REQUIRED TWO-TONE OUTFIT: solid BLACK tailored women's blazer worn OPEN over a bright, opaque PURE WHITE button-front dress blouse. The white blouse is a separate garment, not a black or gray inner top. Show a broad continuous white fabric panel from the base of the neck down to the bottom edge of the portrait, between the black jacket lapels. Show both crisp pointed white collar tips and visible white shirt fabric across the upper chest. The open collar forms a small modest V at the throat; below it the white shirt is buttoned. The black jacket must never close over or conceal the white shirt. Narrow black notched lapels, structured shoulders. No black inner shirt, dark blouse, bare chest, black-on-black outfit, turtleneck, tie, bow, jewelry or deep neckline. Preserve facial identity and hairstyle.",
 }
 
 function cors(origin, env) {
@@ -143,7 +143,11 @@ export default {
       visitorReserved = true
 
       // The caller can select only these two server-defined outfits.
-      const prompt = FORMAL_PORTRAIT_PROMPT.replace('{OUTFIT_DESCRIPTION}', OUTFITS[outfit])
+      const basePrompt = FORMAL_PORTRAIT_PROMPT.replace('{OUTFIT_DESCRIPTION}', OUTFITS[outfit])
+      // Reinforce the blouse and framing for the female outfit only.
+      const prompt = outfit === 'female'
+        ? basePrompt + '\n\nFINAL CLOTHING AND FRAMING REQUIREMENT: A black blazer with a clearly visible BRIGHT WHITE collared button-front blouse is mandatory. Frame from above the head to mid-chest or slightly lower, including both shoulders, both white collar tips and a wide white shirt panel down the center. Do not zoom in so tightly that the blouse disappears. Keep the white shirt distinct from the white background using the surrounding black lapels. Do not preserve the original clothing. The white blouse must remain plainly visible in the final image.'
+        : basePrompt
       const input = new FormData()
       input.append('prompt', prompt)
       input.append('input_image_0', photo, 'photo.jpg')

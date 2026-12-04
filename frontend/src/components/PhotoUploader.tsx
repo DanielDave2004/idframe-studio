@@ -1,6 +1,5 @@
-import { useRef, useState, type ChangeEvent, type DragEvent } from 'react'
+import { usePhotoUpload } from '../hooks/usePhotoUpload'
 import { ArrowUpRight, ImagePlus, UploadCloud } from 'lucide-react'
-import { validateImage } from '../lib/imageProcessing'
 
 type Props = {
   onUpload: (file: File) => void
@@ -8,27 +7,7 @@ type Props = {
 }
 
 export default function PhotoUploader({ onUpload, onError }: Props) {
-  const inputRef = useRef<HTMLInputElement>(null)
-  const [dragging, setDragging] = useState(false)
-
-  const acceptFile = (file?: File) => {
-    if (!file) return
-    const error = validateImage(file)
-    if (error) return onError(error)
-    onError('')
-    onUpload(file)
-  }
-
-  const onChange = (event: ChangeEvent<HTMLInputElement>) => {
-    acceptFile(event.target.files?.[0])
-    event.target.value = ''
-  }
-
-  const onDrop = (event: DragEvent<HTMLDivElement>) => {
-    event.preventDefault()
-    setDragging(false)
-    acceptFile(event.dataTransfer.files[0])
-  }
+  const { inputRef, dragging, setDragging, onChange, onDrop } = usePhotoUpload(onUpload, onError)
 
   return (
     <div className="upload-layout">

@@ -1,12 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useAppSession } from './hooks/useAppSession'
 import { Aperture, ArrowRight, ArrowUpRight, Check, ChevronDown, CircleHelp, Download, Github, Image as ImageIcon, LockKeyhole, Menu, Moon, Printer, ScanFace, Sparkles, Sun, WandSparkles, X } from 'lucide-react'
 import PhotoUploader from './components/PhotoUploader'
 import PhotoEditor from './components/PhotoEditor'
-import { clearPhotos, loadPhoto, savePhoto } from './lib/photoSession'
 
-type Photo = { url: string; name: string }
-type Page = 'homepage' | 'studiopage'
-const pageFromLocation = (): Page => window.location.pathname === '/studiopage' ? 'studiopage' : 'homepage'
 const steps = [
   { number:'01', title:'Upload your photo', description:'Start with a clear selfie or everyday portrait. You don’t need a studio or a camera setup.', icon: ImageIcon },
   { number:'02', title:'Generate a formal look', description:'Choose a suit style. Python enhances the photo before Cloudflare AI generates the portrait.', icon: WandSparkles },
@@ -20,63 +16,7 @@ const faqs = [
 ]
 
 function App() {
-  const [photo,setPhoto] = useState<Photo|null>(null)
-  const [page,setPage] = useState<Page>(pageFromLocation)
-  const [restoring,setRestoring] = useState(true)
-  const [error,setError] = useState('')
-  const [dark,setDark] = useState(() => {
-    try { return window.localStorage.getItem('idframe-theme') === 'dark' }
-    catch { return false } // Default to light mode if storage is blocked.
-  })
-  const [help,setHelp] = useState(false)
-  const [menuOpen,setMenuOpen] = useState(false)
-  const [expandedFaq,setExpandedFaq] = useState<number|null>(0)
-  const [processStep,setProcessStep] = useState(0)
-  const processTouchStart = useRef<number | null>(null)
-  useEffect(() => {
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-    try { window.localStorage.setItem('idframe-theme', dark ? 'dark' : 'light') }
-    catch { /* Browsers with blocked storage still support theme switching. */ }
-  }, [dark])
-  useEffect(() => {
-    // Keep direct links, refreshes, and browser back/forward in sync with React.
-    // Keep the homepage at the root URL. Existing /homepage links still work.
-    if (window.location.pathname === '/homepage') window.history.replaceState(null, '', '/' + window.location.search + window.location.hash)
-    const onPopState = () => setPage(pageFromLocation())
-    window.addEventListener('popstate', onPopState)
-    return () => window.removeEventListener('popstate', onPopState)
-  }, [])
-  const navigate = (next: Page, anchor?: string) => {
-    const url = `${next === 'homepage' ? '/' : '/studiopage'}${anchor ? `#${anchor}` : ''}`
-    window.history.pushState(null, '', url)
-    setPage(next)
-    setMenuOpen(false)
-    window.requestAnimationFrame(() => {
-      if (anchor) document.getElementById(anchor)?.scrollIntoView({ behavior: 'smooth' })
-      else window.scrollTo({ top: 0, behavior: 'auto' })
-    })
-  }
-  const goToSection = (section: string) => {
-    if (page !== 'homepage') navigate('homepage', section)
-    else document.getElementById(section)?.scrollIntoView({ behavior: 'smooth' })
-    setMenuOpen(false)
-  }
-  useEffect(() => {
-    let active=true
-    loadPhoto('original').then(saved=>{if(active && saved) setPhoto({url:URL.createObjectURL(saved.blob),name:saved.name})})
-      .catch(error=>console.warn('Could not restore photo session:',error))
-      .finally(()=>{if(active)setRestoring(false)})
-    return()=>{active=false}
-  },[])
-  useEffect(()=>()=>{if(photo) URL.revokeObjectURL(photo.url)},[photo])
-  const onUpload=(file:File)=>{
-    setPhoto({url:URL.createObjectURL(file),name:file.name})
-    setError('')
-    navigate('studiopage')
-    void clearPhotos().then(()=>savePhoto('original',file,file.name)).catch(error=>console.warn('Photo session could not be saved:',error))
-  }
-  const scrollToUpload=()=>goToSection('start')
-  const studioActive = page === 'studiopage'
+  const { photo, restoring, error, setError, dark, setDark, help, setHelp, menuOpen, setMenuOpen, expandedFaq, setExpandedFaq, processStep, setProcessStep, processTouchStart, navigate, goToSection, onUpload, scrollToUpload, studioActive } = useAppSession()
   return <div className={`site-shell site-redesign ${studioActive && photo ? 'editing-mode' : ''}`}>
     <header className="site-header"><div className="header-inner">
       <a href="/" className="brand" onClick={event=>{event.preventDefault();navigate('homepage')}} aria-label="IDFrame home"><span className="brand-icon brand-logo"><img src="/idframe-literal-logo.png" alt="" width="44" height="44"/></span><span>ID<span className="brand-light">Frame</span> <span className="brand-light">Studio</span></span><span className="brand-beta">BETA</span></a>

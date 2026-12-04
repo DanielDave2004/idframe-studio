@@ -587,3 +587,30 @@ html { scrollbar-gutter: stable; }
   .site-redesign .header-actions .help-icon { display: none !important; }
   .site-redesign .mobile-nav-help { display: flex; align-items: center; gap: 9px; padding: 12px 4px; border-top: 1px solid var(--line); color: var(--secondary); font-size: 13px; text-align: left; }
 }
+
+/* Full-width studio only: leave the shared header and landing rails untouched. */
+.site-redesign.editing-mode > .main-content {
+  width: calc(100% - 2 * clamp(12px, 1.65vw, 28px));
+  max-width: none;
+}
+@media (min-width: 961px) {
+  .site-redesign.editing-mode { height: 100vh; height: 100dvh; min-height: 560px; overflow: hidden; }
+  .editing-mode .studio-layout { min-height: 0; grid-template-columns: minmax(0, 1fr) minmax(340px, 34%); }
+  .editing-mode .studio-sidebar-scroll { max-height: none; overflow-y: auto; }
+  .editing-mode .studio-crop-stage { min-height: 130px; }
+}
+@media (max-width: 960px) {
+  .site-redesign.editing-mode { height: auto; overflow: visible; }
+  .editing-mode .studio-layout { grid-template-columns: minmax(0, 1fr); }
+  .editing-mode .studio-sidebar-scroll { max-height: none; overflow: visible; }
+}
+@media (max-height: 559px) and (min-width: 961px) {
+  .site-redesign.editing-mode { height: auto; overflow: visible; }
+  .editing-mode .studio-layout { min-height: 430px; }
+  .editing-mode .studio-sidebar-scroll { max-height: 380px; }
+}
+/* Reserve the native challenge's dimensions; do not hide or cover its iframe. */
+.turnstile-container { width: 100%; min-width: 0; min-height: 65px; border-radius: 6px; background: var(--soft); }
+.turnstile-container[data-size="compact"] { min-height: 140px; }
+
+.studio-tab-content[hidden] { display: none; }

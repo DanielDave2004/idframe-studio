@@ -48,7 +48,7 @@ export default function PhotoEditor({ imageUrl, fileName, onNewPhoto, onError }:
           <button role="tab" type="button" aria-selected={activeTab === 'export'} className={activeTab === 'export' ? 'active' : ''} onClick={() => setActiveTab('export')}><Download size={15}/> Export</button>
         </div>
         <div className="studio-sidebar-scroll">
-          {activeTab === 'generate' && <div className="studio-tab-content" role="tabpanel">
+          <div className="studio-tab-content" role="tabpanel" hidden={activeTab !== 'generate'}>
             <div className="studio-panel-title"><h2>Formal Portrait Generation</h2><p>One click runs Python enhancement first, then Cloudflare generates your chosen formal outfit in a front-facing studio portrait.</p></div>
             <div className="studio-quota" role="status"><ShieldCheck size={17}/><span>{quota ? `${quota.remaining} generation${quota.remaining === 1 ? '' : 's'} left today (max ${quota.dailyLimit} per visitor)` : quotaLoading ? 'Daily usage: checking…' : quotaError ? `Daily usage unavailable: ${quotaError}` : 'Daily usage not loaded'}</span><button type="button" className="text-button" onClick={refreshQuota} disabled={quotaLoading} aria-label="Refresh daily usage" title="Refresh daily usage"><RotateCcw size={15} className={quotaLoading ? 'spinning' : ''}/></button></div>
             <label>Formal Outfit</label>
@@ -69,7 +69,7 @@ export default function PhotoEditor({ imageUrl, fileName, onNewPhoto, onError }:
             {generatedUrl && <button className="outline-button ai-action" type="button" onClick={restoreOriginal} disabled={cloudBusy || !!previousSource}><Undo2 size={16}/> Return to Original</button>}
             <p className="help-text">The app sends your photo only when you generate. AI can still alter facial details or fail to fully straighten a pose. Always compare the result with the original.</p>
 
-          </div>}
+          </div>
           {activeTab === 'export' && <div className="studio-tab-content" role="tabpanel">
             <div className="studio-panel-title"><h2>Download & Package</h2><p>Export a single edited image or one branded sheet with 4 copies of 2×2 and 6 copies of 1×1 on the same paper.</p></div>
             <label htmlFor="studio-format">Single Photo Format</label><select id="studio-format" value={format} onChange={e => setFormat(e.target.value as Format)}><option value="png">PNG · 600 × 600</option><option value="jpeg">JPG · 600 × 600</option></select>

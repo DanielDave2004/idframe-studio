@@ -5,39 +5,64 @@ declare global {
     turnstile?: {
       render: (element: HTMLElement, opts: Record<string, unknown>) => string
       remove: (id: string) => void
+      reset: (id: string) => void
     }
   }
 }
 
 export function useTurnstile({siteKey, onToken, resetKey}: {siteKey: string; onToken: (token: string) => void; resetKey: number}) {
   const container = useRef<HTMLDivElement>(null)
+  const widget = useRef<string | undefined>(undefined)
+  const lastReset = useRef(resetKey)
+  const tokenCallback = useRef(onToken)
+  useEffect(() => { tokenCallback.current = onToken }, [onToken])
+
   useEffect(() => {
-    if (!siteKey || !container.current) return
-    let widget: string | undefined
+    const element = container.current
+    if (!siteKey || !element) return
     let cancelled = false
+    const clearToken = () => { if (!cancelled) tokenCallback.current('') }
     const mount = () => {
-      if (cancelled || !container.current || !window.turnstile) return
-      container.current.replaceChildren()
-      widget = window.turnstile.render(container.current, {
-        sitekey:siteKey,
-        callback:(token: string)=>onToken(token),
-        'expired-callback':()=>onToken(''),
-        'error-callback':()=>onToken(''),
-        theme:'auto',
+      if (cancelled || widget.current !== undefined || !window.turnstile) return
+      const size = element.clientWidth < 300 ? 'compact' : 'normal'
+      element.dataset.size = size
+      widget.current = window.turnstile.render(element, {
+        sitekey: siteKey,
+        size,
+        theme: 'auto',
+        retry: 'auto',
+        'refresh-expired': 'auto',
+        callback: (token: string) => { if (!cancelled) tokenCallback.current(token) },
+        'expired-callback': clearToken,
+        'timeout-callback': clearToken,
+        'error-callback': clearToken,
       })
     }
-    const existing = document.querySelector('script[data-idframe-turnstile]') as HTMLScriptElement | null
-    if (window.turnstile) mount()
-    else if (existing) existing.addEventListener('load',mount)
-    else {
-      const script=document.createElement('script')
-      script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
-      script.async=true; script.defer=true; script.dataset.idframeTurnstile='true'
-      script.addEventListener('load',mount)
+    let script = document.querySelector<HTMLScriptElement>('script[data-idframe-turnstile]')
+    if (!script && !window.turnstile) {
+      script = document.createElement('script')
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+      script.async = true
+      script.defer = true
+      script.dataset.idframeTurnstile = 'true'
       document.head.appendChild(script)
     }
-    return () => {cancelled=true; if(existing)existing.removeEventListener('load',mount); if(widget && window.turnstile)window.turnstile.remove(widget); onToken('')}
-  // The parent passes a stable onToken callback.
-  },[siteKey,resetKey,onToken])
+    if (window.turnstile) mount()
+    else script?.addEventListener('load', mount)
+    return () => {
+      cancelled = true
+      script?.removeEventListener('load', mount)
+      if (widget.current !== undefined) window.turnstile?.remove(widget.current)
+      widget.current = undefined
+      tokenCallback.current('')
+    }
+  }, [siteKey])
+
+  // A consumed token needs a new challenge, not a destroyed iframe.
+  useEffect(() => {
+    if (lastReset.current === resetKey) return
+    lastReset.current = resetKey
+    if (widget.current !== undefined) window.turnstile?.reset(widget.current)
+  }, [resetKey])
   return container
 }

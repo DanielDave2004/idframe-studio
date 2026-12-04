@@ -359,3 +359,84 @@ html:not([data-theme="dark"]) .comparison-disclaimer { color: #3c777b; }
 @media(max-width:380px){.site-redesign .brand-beta{display:inline-flex!important}.site-redesign .brand{font-size:13px;gap:3px}.site-redesign .brand-icon.brand-logo{width:26px;height:26px}.site-redesign .header-icon{height:29px;width:29px}}
 /* Remove the decorative circular rings in the Section 03 illustration */
 .site-redesign .feature-visual:after{content:none!important;display:none!important}
+
+/* Homepage: common alignment rails and compact laptop layout. */
+.homepage-mode .header-inner,
+.homepage-mode .main-content,
+.homepage-mode .site-footer {
+  width: calc(100% - 64px);
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.homepage-mode .header-inner { gap: 20px; }
+.homepage-mode .main-nav { margin: 0 auto; }
+.homepage-mode .header-actions { flex-shrink: 0; }
+.homepage-mode .landing-hero {
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+  gap: clamp(24px, 4vw, 56px);
+  min-height: 0;
+  padding: 48px 0;
+  align-items: center;
+}
+.homepage-mode .hero-copy { min-width: 0; padding: 0; }
+.homepage-mode .hero-copy h1 { font-size: clamp(40px, 4.6vw, 66px); letter-spacing: -.055em; margin: 22px 0 18px; }
+.homepage-mode .hero-copy h1 em { letter-spacing: inherit; }
+.homepage-mode .hero-description { margin-bottom: 24px; line-height: 1.7; }
+.homepage-mode .hero-micro { margin-top: 24px; }
+.homepage-mode .hero-comparison { width: 100%; max-width: 470px; justify-self: end; padding: 18px; gap: 10px; }
+.homepage-mode .comparison-rows { gap: 10px; }
+.homepage-mode .trust-strip { padding: 18px 0; }
+.homepage-mode .studio-section,
+.homepage-mode .process-section,
+.homepage-mode .faq-section { padding: 72px 0; }
+.homepage-mode section[id] { scroll-margin-top: 82px; }
+.homepage-mode .section-intro { margin-bottom: 28px; }
+.homepage-mode .section-intro h2,
+.homepage-mode .feature-story h2 { font-size: clamp(32px, 3.5vw, 46px); letter-spacing: -.045em; margin: 14px 0; }
+.homepage-mode .section-intro-left { margin-left: 0; }
+.homepage-mode .process-carousel { max-width: none; }
+.homepage-mode .feature-section { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 40px; gap: 40px; }
+.homepage-mode .feature-visual { min-height: 360px; }
+.homepage-mode .faq-section { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 48px; }
+.homepage-mode .bottom-cta { margin-bottom: 48px; padding: 36px 40px; }
+.homepage-mode .footer-brand, .homepage-mode .footer-links { flex-wrap: wrap; }
+.homepage-mode .site-header { backdrop-filter: none; }
+@media (min-width: 901px) and (max-width: 1440px), (min-width: 901px) and (max-height: 800px) {
+  .homepage-mode .landing-hero { padding: 30px 0; gap: 32px; }
+  .homepage-mode .hero-comparison { max-width: 410px; padding: 15px; }
+  .homepage-mode .hero-copy h1 { font-size: clamp(38px, 4.5vw, 58px); }
+  .homepage-mode .hero-actions { gap: 16px; }
+  .homepage-mode .hero-description { font-size: 14px; }
+  .homepage-mode .hero-micro { gap: 14px; }
+  .homepage-mode .studio-section, .homepage-mode .process-section, .homepage-mode .faq-section { padding: 52px 0; }
+  .homepage-mode .studio-section .drop-zone { min-height: 280px; }
+  .homepage-mode .process-carousel-stage { min-height: 245px; }
+  .homepage-mode .feature-section { padding: 30px; gap: 28px; }
+  .homepage-mode .feature-visual { min-height: 340px; }
+  .homepage-mode .header-caption { display: none; }
+  .homepage-mode .hero-comparison, .homepage-mode .process-carousel { box-shadow: none; }
+}
+@media (max-width: 900px) {
+  .homepage-mode .header-inner, .homepage-mode .main-content, .homepage-mode .site-footer { width: calc(100% - 40px); }
+  .homepage-mode .landing-hero, .homepage-mode .feature-section, .homepage-mode .faq-section { grid-template-columns: minmax(0, 1fr); }
+  .homepage-mode .landing-hero { padding: 36px 0; gap: 26px; }
+  .homepage-mode .hero-comparison { justify-self: center; }
+  .homepage-mode .main-nav { margin: 0; }
+  .homepage-mode .studio-section, .homepage-mode .process-section, .homepage-mode .faq-section { padding: 48px 0; }
+  .homepage-mode .feature-section { padding: 28px; gap: 24px; }
+  .homepage-mode .faq-section { gap: 16px; }
+}
+@media (max-width: 620px) {
+  .homepage-mode .header-inner, .homepage-mode .main-content, .homepage-mode .site-footer { width: calc(100% - 32px); }
+  .homepage-mode .header-inner { gap: 6px; }
+  .homepage-mode .landing-hero { padding: 30px 0; }
+  .homepage-mode .hero-copy h1 { font-size: clamp(34px, 9vw, 48px); }
+  .homepage-mode .hero-kicker { letter-spacing: 1px; gap: 6px; }
+  .homepage-mode .hero-comparison { padding: 12px; }
+  .homepage-mode .feature-section, .homepage-mode .bottom-cta { padding: 22px; }
+  .homepage-mode .feature-visual { min-height: 310px; }
+  .homepage-mode .feature-paper { max-width: 75%; }
+  .homepage-mode .process-carousel-top { flex-wrap: wrap; }
+  .homepage-mode .footer-bottom { gap: 10px; }
+}

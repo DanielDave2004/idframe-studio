@@ -17,7 +17,7 @@ const faqs = [
 
 function App() {
   const { photo, restoring, error, setError, dark, setDark, help, setHelp, menuOpen, setMenuOpen, expandedFaq, setExpandedFaq, processStep, setProcessStep, processTouchStart, navigate, goToSection, onUpload, scrollToUpload, studioActive } = useAppSession()
-  return <div className={`site-shell site-redesign ${studioActive && photo ? 'editing-mode' : ''}`}>
+  return <div className={`site-shell site-redesign ${studioActive ? (photo ? 'editing-mode' : '') : 'homepage-mode'}`}>
     <header className="site-header"><div className="header-inner">
       <a href="/" className="brand" onClick={event=>{event.preventDefault();navigate('homepage')}} aria-label="IDFrame home"><span className="brand-icon brand-logo"><img src="/idframe-literal-logo.png" alt="" width="44" height="44"/></span><span>ID<span className="brand-light">Frame</span> <span className="brand-light">Studio</span></span><span className="brand-beta">BETA</span></a>
       <nav className={`main-nav ${menuOpen?'nav-open':''}`} aria-label="Main navigation">

@@ -21,7 +21,7 @@ Important: PRIORITIZE the specified formal outfit and straight-on ID-photo forma
 
 const OUTFITS = {
   male: "A realistic, properly fitted plain BLACK business suit jacket over a crisp WHITE formal dress shirt, with a centered solid BLACK NECKTIE and visible knot. Show jacket lapels, shirt collar, tie and both shoulders. No casual clothing, no open collar, no missing tie.",
-  female: "A realistic, properly fitted plain BLACK tailored WOMEN'S blazer with clean lapels, over a crisp WHITE formal collared blouse, open at the neck WITHOUT any necktie, matching a classic women's professional ID portrait. Show both shoulders and upper chest. No jewelry, no revealing clothing, no casual shirt. Do not masculinize the subject or alter their facial identity.",
+  female: "Match this specific classic women's business outfit: a fitted, solid BLACK single-breasted tailored blazer with structured shoulders, narrow notched lapels, and a gently shaped waist. Underneath, a crisp opaque WHITE button-front formal blouse with a broad pointed spread collar. The two white collar points must be clearly visible, folded outward over the upper black lapels, framing a modest open V at the neck. The white blouse continues down the center of the chest between the black lapels; keep the neckline modest and the rest of the blouse buttoned. Black jacket and white blouse only. No necktie, bow, turtleneck, round-neck top, jewelry, patterns, plunging neckline, or masculine suit cut. Show both shoulders and upper chest symmetrically. Preserve the subject's facial identity and hairstyle.",
 }
 
 function cors(origin, env) {

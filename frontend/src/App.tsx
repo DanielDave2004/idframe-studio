@@ -1,5 +1,5 @@
 import { useAppSession } from './hooks/useAppSession'
-import { ArrowRight, ArrowUpRight, Check, ChevronDown, CircleHelp, Download, Github, Image as ImageIcon, LockKeyhole, Menu, Moon, Printer, ScanFace, Sparkles, Sun, WandSparkles, X } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Check, CircleHelp, Download, Github, Image as ImageIcon, LockKeyhole, Menu, Moon, Printer, ScanFace, Sparkles, Sun, WandSparkles, X } from 'lucide-react'
 import PhotoUploader from './components/PhotoUploader'
 import PhotoEditor from './components/PhotoEditor'
 
@@ -11,7 +11,7 @@ const steps = [
 const faqs = [
   {question:'Can I use any photo?', answer:'A clear photo with one visible, front-facing person works best. Very blurry, low-light or partially hidden faces can reduce the quality of the result.'},
   {question:'Will AI change my face?', answer:'Generative AI can sometimes alter facial details. Always compare the result to your original photo before using it. For official identification, use a photo that follows the specific agency’s requirements.'},
-  {question:'Are my photos private?', answer:'Manual crop and adjustment tools run in your browser. When you choose AI generation, your photo is sent to the Cloudflare Worker you configured for processing.'},
+  {question:'Are my photos private?', answer:'Manual cropping and adjustments run in your browser. AI generation may send your photo to the Python backend for enhancement and to Cloudflare for portrait generation. Avoid uploading sensitive photos to this demo.'},
   {question:'Do I need to create an account?', answer:'No account is required in this version. Your ongoing editing session is stored locally in your browser.'},
 ]
 
@@ -73,7 +73,11 @@ function App() {
             <article className="studio-feature-card"><div className="studio-feature-top"><span className="studio-feature-icon"><Printer size={20}/></span><span>03 / EXPORT</span></div><h3>Ready-to-print package</h3><p>Download a single photo or a US Letter PDF with four 2×2 and six 1×1 copies.</p><div className="studio-feature-demo studio-print"><div className="studio-print-paper" aria-hidden="true"><b>IDFRAME STUDIO</b><div className="studio-print-large">{Array.from({length:4},(_,i)=><img key={i} src="/example-male-after.webp" alt="" loading="lazy"/>)}</div><div className="studio-print-small">{Array.from({length:6},(_,i)=><img key={i} src="/example-male-after.webp" alt="" loading="lazy"/>)}</div></div><div className="studio-print-info"><strong>10 photos</strong><span>4 × 2″ by 2″</span><span>6 × 1″ by 1″</span><span>8.5 × 11″ PDF</span></div></div></article>
           </div><div className="studio-features-foot"><span>Illustrative previews · Edit before downloading</span><a href="#start" onClick={event=>{event.preventDefault();scrollToUpload()}}>Create your portrait <ArrowUpRight size={16}/></a></div>
         </section>
-        <section id="faq" className="faq-section"><div className="section-intro section-intro-left"><div className="section-label"><span className="section-index">04 /</span> GOOD TO KNOW</div><h2>Questions, <span>answered.</span></h2></div><div className="faq-list">{faqs.map((faq,index)=><div className="faq-entry" key={faq.question}><button aria-expanded={expandedFaq===index} onClick={()=>setExpandedFaq(v=>v===index?null:index)}><span>{faq.question}</span><ChevronDown size={19} className={expandedFaq===index?'chevron-open':''}/></button>{expandedFaq===index&&<p>{faq.answer}</p>}</div>)}</div></section>
+        <section id="faq" className="studio-faq">
+          <div className="studio-faq-head"><div className="section-label"><span className="section-index">04 /</span> GOOD TO KNOW</div><h2>Questions, <span>answered.</span></h2><p>Everything you need to know before creating your portrait.</p></div>
+          <div className="studio-faq-list">{faqs.map((faq,index)=><div className={`studio-faq-item ${expandedFaq===index?'is-open':''}`} key={faq.question}><button type="button" id={`faq-question-${index}`} aria-expanded={expandedFaq===index} aria-controls={`faq-answer-${index}`} onClick={()=>setExpandedFaq(v=>v===index?null:index)}><span className="studio-faq-number">{String(index+1).padStart(2,'0')}</span><span className="studio-faq-question">{faq.question}</span><span className="studio-faq-toggle" aria-hidden="true">{expandedFaq===index?'−':'+'}</span></button><div id={`faq-answer-${index}`} hidden={expandedFaq!==index} aria-labelledby={`faq-question-${index}`}><p>{faq.answer}</p></div></div>)}</div>
+          <div className="studio-faq-note"><CircleHelp size={17}/><span>IDFrame Studio is a portfolio demo. AI-generated portraits are not guaranteed to meet official ID requirements.</span></div>
+        </section>
         <section className="bottom-cta"><div><div className="section-label">READY WHEN YOU ARE</div><h2>A professional look<br/>starts with one photo.</h2><p>Bring your everyday photo. We'll help with the rest.</p></div><button className="hero-primary" onClick={scrollToUpload}>Create your portrait <ArrowRight size={19}/></button></section>
       </>}
     </main>

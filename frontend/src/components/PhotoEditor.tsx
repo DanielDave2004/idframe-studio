@@ -1,5 +1,5 @@
 import Cropper from 'react-easy-crop'
-import { ArrowRight, Check, Download, Eye, ImageIcon, LoaderCircle, Minus, Plus, Printer, RotateCcw, ShieldCheck, Sparkles, Upload, Undo2, X } from 'lucide-react'
+import { ArrowRight, Check, Download, Eye, ImageIcon, LoaderCircle, Minus, Plus, RotateCcw, ShieldCheck, Sparkles, Upload, Undo2, X } from 'lucide-react'
 import type { Format } from '../types/photo'
 import { validateImage } from '../lib/imageProcessing'
 import type { StudioModel } from '../lib/cloudflarePhoto'
@@ -76,7 +76,7 @@ export default function PhotoEditor({ imageUrl, fileName, onNewPhoto, onError }:
             <div className="export-action-row"><button type="button" className="outline-button export-preview-button" onClick={() => void openPreview('image')} disabled={!pixels || modalBusy}><Eye size={16}/> View Single Image</button><button type="button" className="primary-button" onClick={handleDownload} disabled={!pixels || busy}>{busy ? <LoaderCircle className="spinning" size={16}/> : <Download size={16}/>} Download Single Photo</button></div>
             <div className="studio-divider"/>
             <div className="studio-panel-title"><h2>IDFrame Studio Package PDF</h2><p>One standard short bond paper (8.5 × 11 inch) page, centered layout, black cutting borders, and a branded header and footer.</p></div>
-            <div className="pdf-export-row"><button type="button" className="outline-button export-preview-button" onClick={() => void openPreview('pdf')} disabled={!pixels || modalBusy}><Eye size={16}/> View PDF</button><button type="button" className="print-option" disabled={!pixels || pdfBusy} onClick={handlePdf}><Printer size={19}/><span><strong>4 pcs 2 × 2 + 6 pcs 1 × 1</strong><small>Download PDF Package</small></span>{pdfBusy ? <LoaderCircle className="spinning" size={16}/> : <Download size={16}/>}</button></div>
+            <div className="pdf-export-row"><button type="button" className="outline-button export-preview-button" onClick={() => void openPreview('pdf')} disabled={!pixels || modalBusy}><Eye size={16}/> View PDF</button><button type="button" className="primary-button package-download-button" disabled={!pixels || pdfBusy} onClick={handlePdf}>{pdfBusy ? <LoaderCircle className="spinning" size={16}/> : <Download size={16}/>}<strong>Download Package</strong></button></div>
             <p className="help-text">Standard short bond paper (US Letter 8.5 × 11 inches). Print at Actual Size / 100% for accurate 2×2 and 1×1 photo dimensions.</p>
           </div>}
           {status && <p className="ai-progress" role="status"><LoaderCircle className="spinning" size={15}/> {status}</p>}

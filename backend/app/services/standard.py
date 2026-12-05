@@ -1,8 +1,13 @@
 """Deterministic portrait processing with optional non-generative formal attire overlays."""
+
 from io import BytesIO
 from PIL import Image, ImageOps, ImageEnhance, ImageDraw
 
-BACKGROUND = {"white": (255, 255, 255), "gray": (234, 237, 240), "blue": (216, 232, 247)}
+BACKGROUND = {
+    "white": (255, 255, 255),
+    "gray": (234, 237, 240),
+    "blue": (216, 232, 247),
+}
 ATTIRES = {"original", "black_suit", "navy_suit", "gray_suit", "white_polo"}
 
 
@@ -12,10 +17,18 @@ def _find_face(image: Image.Image):
         import cv2
         import numpy as np
         import os
-        frame = cv2.cvtColor(np.array(ImageOps.contain(image, (1200, 1200)).convert('RGB')), cv2.COLOR_RGB2GRAY)
+
+        frame = cv2.cvtColor(
+            np.array(ImageOps.contain(image, (1200, 1200)).convert("RGB")),
+            cv2.COLOR_RGB2GRAY,
+        )
         scale = image.width / frame.shape[1]
-        classifier = cv2.CascadeClassifier(os.path.join(cv2.data.haarcascades, 'haarcascade_frontalface_default.xml'))
-        candidates = classifier.detectMultiScale(frame, scaleFactor=1.1, minNeighbors=5, minSize=(45, 45))
+        classifier = cv2.CascadeClassifier(
+            os.path.join(cv2.data.haarcascades, "haarcascade_frontalface_default.xml")
+        )
+        candidates = classifier.detectMultiScale(
+            frame, scaleFactor=1.1, minNeighbors=5, minSize=(45, 45)
+        )
         if len(candidates) == 0:
             return None
         x, y, width, height = max(candidates, key=lambda r: r[2] * r[3])
@@ -77,44 +90,85 @@ def _draw_jacket(draw: ImageDraw.ImageDraw, face: dict | None, attire: str) -> N
     tie = (39, 44, 52, 245)
 
     # Jacket body
-    draw.polygon([
-        (left_shoulder, jacket_top + 36),
-        (cx - 42, jacket_top + 18),
-        (left_waist, bottom_y),
-        (cx - 26, bottom_y),
-        (cx - 10, jacket_top + 122),
-    ], fill=jacket)
-    draw.polygon([
-        (right_shoulder, jacket_top + 36),
-        (cx + 42, jacket_top + 18),
-        (right_waist, bottom_y),
-        (cx + 26, bottom_y),
-        (cx + 10, jacket_top + 122),
-    ], fill=jacket)
+    draw.polygon(
+        [
+            (left_shoulder, jacket_top + 36),
+            (cx - 42, jacket_top + 18),
+            (left_waist, bottom_y),
+            (cx - 26, bottom_y),
+            (cx - 10, jacket_top + 122),
+        ],
+        fill=jacket,
+    )
+    draw.polygon(
+        [
+            (right_shoulder, jacket_top + 36),
+            (cx + 42, jacket_top + 18),
+            (right_waist, bottom_y),
+            (cx + 26, bottom_y),
+            (cx + 10, jacket_top + 122),
+        ],
+        fill=jacket,
+    )
 
     # Shirt torso
-    draw.polygon([
-        (cx - 78, shirt_top + 26),
-        (cx + 78, shirt_top + 26),
-        (cx + 56, bottom_y),
-        (cx - 56, bottom_y),
-    ], fill=shirt)
+    draw.polygon(
+        [
+            (cx - 78, shirt_top + 26),
+            (cx + 78, shirt_top + 26),
+            (cx + 56, bottom_y),
+            (cx - 56, bottom_y),
+        ],
+        fill=shirt,
+    )
 
     # Collars
-    draw.polygon([(cx - 84, shirt_top + 8), (cx - 10, shirt_top + 8), (cx - 40, shirt_top + 56)], fill=shirt)
-    draw.polygon([(cx + 84, shirt_top + 8), (cx + 10, shirt_top + 8), (cx + 40, shirt_top + 56)], fill=shirt)
+    draw.polygon(
+        [(cx - 84, shirt_top + 8), (cx - 10, shirt_top + 8), (cx - 40, shirt_top + 56)],
+        fill=shirt,
+    )
+    draw.polygon(
+        [(cx + 84, shirt_top + 8), (cx + 10, shirt_top + 8), (cx + 40, shirt_top + 56)],
+        fill=shirt,
+    )
     # Lapels
-    draw.polygon([(cx - 114, jacket_top + 20), (cx - 12, jacket_top + 24), (cx - 54, jacket_top + 102)], fill=jacket)
-    draw.polygon([(cx + 114, jacket_top + 20), (cx + 12, jacket_top + 24), (cx + 54, jacket_top + 102)], fill=jacket)
+    draw.polygon(
+        [
+            (cx - 114, jacket_top + 20),
+            (cx - 12, jacket_top + 24),
+            (cx - 54, jacket_top + 102),
+        ],
+        fill=jacket,
+    )
+    draw.polygon(
+        [
+            (cx + 114, jacket_top + 20),
+            (cx + 12, jacket_top + 24),
+            (cx + 54, jacket_top + 102),
+        ],
+        fill=jacket,
+    )
 
     # Tie
     tie_top = shirt_top + 22
-    draw.polygon([
-        (cx, tie_top), (cx - 18, tie_top + 26), (cx, tie_top + 46), (cx + 18, tie_top + 26)
-    ], fill=tie)
-    draw.polygon([
-        (cx - 16, tie_top + 40), (cx + 16, tie_top + 40), (cx + 28, tie_top + 160), (cx - 28, tie_top + 160)
-    ], fill=tie)
+    draw.polygon(
+        [
+            (cx, tie_top),
+            (cx - 18, tie_top + 26),
+            (cx, tie_top + 46),
+            (cx + 18, tie_top + 26),
+        ],
+        fill=tie,
+    )
+    draw.polygon(
+        [
+            (cx - 16, tie_top + 40),
+            (cx + 16, tie_top + 40),
+            (cx + 28, tie_top + 160),
+            (cx - 28, tie_top + 160),
+        ],
+        fill=tie,
+    )
 
 
 def _draw_polo(draw: ImageDraw.ImageDraw, face: dict | None) -> None:
@@ -127,11 +181,23 @@ def _draw_polo(draw: ImageDraw.ImageDraw, face: dict | None) -> None:
     fill = (247, 247, 247, 255)
     shadow = (222, 224, 227, 255)
 
-    draw.rounded_rectangle((cx - shoulder_span / 2, top + 26, cx + shoulder_span / 2, bottom_y), radius=34, fill=fill)
-    draw.polygon([(cx - 94, top + 26), (cx - 12, top + 26), (cx - 42, top + 82)], fill=fill)
-    draw.polygon([(cx + 94, top + 26), (cx + 12, top + 26), (cx + 42, top + 82)], fill=fill)
-    draw.polygon([(cx - 94, top + 26), (cx - 12, top + 26), (cx - 56, top + 94)], fill=shadow)
-    draw.polygon([(cx + 94, top + 26), (cx + 12, top + 26), (cx + 56, top + 94)], fill=shadow)
+    draw.rounded_rectangle(
+        (cx - shoulder_span / 2, top + 26, cx + shoulder_span / 2, bottom_y),
+        radius=34,
+        fill=fill,
+    )
+    draw.polygon(
+        [(cx - 94, top + 26), (cx - 12, top + 26), (cx - 42, top + 82)], fill=fill
+    )
+    draw.polygon(
+        [(cx + 94, top + 26), (cx + 12, top + 26), (cx + 42, top + 82)], fill=fill
+    )
+    draw.polygon(
+        [(cx - 94, top + 26), (cx - 12, top + 26), (cx - 56, top + 94)], fill=shadow
+    )
+    draw.polygon(
+        [(cx + 94, top + 26), (cx + 12, top + 26), (cx + 56, top + 94)], fill=shadow
+    )
     draw.line((cx, top + 28, cx, top + 120), fill=(210, 212, 216, 255), width=2)
     for y in (top + 44, top + 60):
         draw.ellipse((cx - 4, y - 4, cx + 4, y + 4), fill=(190, 192, 197, 255))
@@ -153,19 +219,19 @@ def _apply_attire(base: Image.Image, attire: str) -> Image.Image:
 def standard_photo(
     image: Image.Image,
     *,
-    background: str = 'white',
+    background: str = "white",
     strength: float = 0.5,
     remove_background: bool = False,
-    attire: str = 'original',
+    attire: str = "original",
 ) -> bytes:
     if background not in BACKGROUND:
-        raise ValueError('Unsupported background color')
+        raise ValueError("Unsupported background color")
     if not (0 <= strength <= 1):
-        raise ValueError('Strength must be from 0 to 1')
+        raise ValueError("Strength must be from 0 to 1")
     if attire not in ATTIRES:
-        raise ValueError('Unsupported attire option')
+        raise ValueError("Unsupported attire option")
 
-    subject = image.convert('RGB')
+    subject = image.convert("RGB")
     subject = ImageOps.autocontrast(subject, cutoff=0.4 * strength)
     subject = ImageEnhance.Contrast(subject).enhance(1.0 + 0.1 * strength)
     subject = ImageEnhance.Color(subject).enhance(1.0 + 0.035 * strength)
@@ -175,15 +241,17 @@ def standard_photo(
         try:
             from rembg import remove, new_session
         except ImportError as exc:
-            raise RuntimeError('Background removal is optional. Install with: pip install "rembg[cpu]"') from exc
-        layer = remove(subject, session=new_session('u2netp')).convert('RGBA')
-        base = Image.new('RGBA', layer.size, BACKGROUND[background] + (255,))
-        subject = Image.alpha_composite(base, layer).convert('RGB')
+            raise RuntimeError(
+                'Background removal is optional. Install with: pip install "rembg[cpu]"'
+            ) from exc
+        layer = remove(subject, session=new_session("u2netp")).convert("RGBA")
+        base = Image.new("RGBA", layer.size, BACKGROUND[background] + (255,))
+        subject = Image.alpha_composite(base, layer).convert("RGB")
 
     cropped = _crop_portrait(subject)
     result = cropped.resize((600, 600), Image.Resampling.LANCZOS)
     result = _apply_attire(result, attire)
 
     output = BytesIO()
-    result.save(output, format='JPEG', quality=94, optimize=True, dpi=(300, 300))
+    result.save(output, format="JPEG", quality=94, optimize=True, dpi=(300, 300))
     return output.getvalue()

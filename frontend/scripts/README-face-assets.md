@@ -13,6 +13,7 @@ verified model if it remains on disk). A missing or corrupt model aborts the
 build rather than silently permitting generation without face validation.
 
 If a legitimate portrait is still rejected, distinguish between:
+
 - **Face verification could not start:** model or WASM file failed to load;
   check browser DevTools Network for `/models/mediapipe/` requests.
 - **No face detected:** the model ran but found no face; try a clearer,
